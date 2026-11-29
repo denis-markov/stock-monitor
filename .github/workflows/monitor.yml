@@ -1,9 +1,10 @@
 name: Stock Monitor
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
+
+  repository_dispatch:
+    types: [stock_check]
 
 permissions:
   contents: write
@@ -15,6 +16,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          persist-credentials: true
 
       - name: Setup Python
         uses: actions/setup-python@v6
